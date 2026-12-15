@@ -97,3 +97,23 @@ Test first with a cold, unloaded printer and then with a short print. Confirm th
 ## License
 
 GPL-3.0, the same license as Klipper and Guppy Screen. See [LICENSE](LICENSE).
+
+## Starting the wizard from the slicer (colour-aware)
+
+In OrcaSlicer, Printer settings, Machine G-code: **Pause G-code** = `_FC_PAUSE_AND_START` and
+**Change filament G-code** = (this one gets the colour of the filament being switched to)
+
+```
+_FC_PAUSE_AND_START COLOR={filament_colour[next_extruder]}
+```
+
+For a fixed colour at one layer use "Add custom G-code" on the layer slider: `_FC_PAUSE_AND_START COLOR=#FFFFFF`.
+
+`_FC_PAUSE_AND_START` pauses the print at that layer and opens the wizard. `COLOR=#RRGGBB` is optional: it is shown in
+the dialogs (`Need Yellow #FFD400`) and the Spoolman picker lists the spool with the closest colour first (marked `>>`,
+CIE76 delta E, from the filament colour set in Spoolman). When one spool is clearly the closest (delta E up to
+`auto_pick_delta`, default 12, and at least 6 better than the runner-up) it is selected automatically and the wizard goes
+straight to "insert filament"; set `auto_pick_delta: 0` in `[fc_spoolman]` to always show the picker. Without `COLOR`
+nothing changes. `FILAMENT_CHANGE COLOR=#RRGGBB` works too.
+
+Tests: `sh tests/validate.sh` and `python3 tests/test_fc_spoolman.py`.

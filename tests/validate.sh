@@ -27,4 +27,14 @@ grep -q 'SAVE_GCODE_STATE NAME=filament_change' "$CFG"
 grep -q 'TMP_TARGET="\$TARGET_CFG.\$\$"' "$ROOT/install.sh"
 grep -q 'mv -f "\$TMP_TARGET" "\$TARGET_CFG"' "$ROOT/install.sh"
 
+grep -q "_FC_SET_COLOR" "$CFG"
+# Klipper's config parser cuts a value at any '#' or ';' (even without a space
+# before it), so macro bodies must not contain them
+if grep -v '^[[:space:]]*\(description:\|[#;]\)' "$CFG" | grep -n '[#;]' >/dev/null; then
+    echo "ERROR: '#' or ';' inside a config value" >&2
+    grep -v '^[[:space:]]*\(description:\|[#;]\)' "$CFG" | grep -n '[#;]' >&2
+    exit 1
+fi
+python3 "$ROOT/tests/test_fc_spoolman.py" >/dev/null
+
 echo "Validation passed"
