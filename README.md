@@ -127,5 +127,5 @@ _FC_PAUSE_AND_START COLOR={filament_colour[next_extruder]} TOWER=1
 ```
 
 The wizard only pauses and parks, skips heating and unloading (the slicer already retracted the old filament), lets you swap
-the spool, then feeds `variable_tower_feed` mm (default 45) towards the nozzle and offers Continue. The old colour is flushed by the
+the spool, then heats the nozzle and offers Continue. It feeds nothing by default; `variable_tower_feed: <mm>` makes it push that much filament towards the nozzle first. The old colour is flushed by the
 slicer on its tower, so there is no purge at the park position (the optional "Purge more" button remains).
