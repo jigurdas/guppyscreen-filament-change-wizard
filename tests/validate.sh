@@ -36,5 +36,6 @@ if grep -v '^[[:space:]]*\(description:\|[#;]\)' "$CFG" | grep -n '[#;]' >/dev/n
     exit 1
 fi
 python3 "$ROOT/tests/test_fc_spoolman.py" >/dev/null
+python3 "$ROOT/tests/check_templates.py" >/dev/null
 
 echo "Validation passed"

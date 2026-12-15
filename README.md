@@ -117,3 +117,15 @@ straight to "insert filament"; set `auto_pick_delta: 0` in `[fc_spoolman]` to al
 nothing changes. `FILAMENT_CHANGE COLOR=#RRGGBB` works too.
 
 Tests: `sh tests/validate.sh` and `python3 tests/test_fc_spoolman.py`.
+
+### Prime-tower mode (`TOWER=1`)
+
+For slicers that unload and flush on their own prime tower (OrcaSlicer, filaments switched by Change filament G-code):
+
+```
+_FC_PAUSE_AND_START COLOR={filament_colour[next_extruder]} TOWER=1
+```
+
+The wizard only pauses and parks, skips heating and unloading (the slicer already retracted the old filament), lets you swap
+the spool, then feeds `variable_tower_feed` mm (default 45) towards the nozzle and offers Continue. The old colour is flushed by the
+slicer on its tower, so there is no purge at the park position (the optional "Purge more" button remains).
